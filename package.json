@@ -35,7 +35,7 @@
   "devDependencies": {
     "@slicemachine/adapter-next": "^0.3.100",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^24.19.5",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/react-transition-group": "^4.4.12",
@@ -48,7 +48,7 @@
     "typescript": "~6.0.3"
   },
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "pnpm": {
     "ignoredBuiltDependencies": [

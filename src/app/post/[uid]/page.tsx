@@ -9,14 +9,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 type Params = { uid: string };
-type PostProps = { params: Params };
+type PostProps = { params: Promise<Params> };
 
 export async function generateMetadata({
   params,
 }: PostProps): Promise<Metadata> {
+  const { uid } = await params;
   const client = createClient();
   const post = await client
-    .getByUID("post", params.uid)
+    .getByUID("post", uid)
     .catch(() => notFound());
 
   return {
@@ -30,9 +31,10 @@ export async function generateMetadata({
 }
 
 export default async function Post({ params }: PostProps) {
+  const { uid } = await params;
   const client = createClient();
   const post = await client
-    .getByUID("post", params.uid, {
+    .getByUID("post", uid, {
       // TODO: Verificar se é possível pegar o short_description, show_short_description_on_post e show_thumbnail_on_post
       graphQuery: `{
         post {

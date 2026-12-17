@@ -16,7 +16,7 @@ type PostCardProps = {
 export const PostCard: React.FC<PostCardProps> = ({
   post,
   isTextLeft,
-}): JSX.Element => {
+}): React.JSX.Element => {
   const { href, ...attributes } = asLinkAttrs(post);
 
   return (

@@ -31,6 +31,7 @@ export const ImagesInColumns: React.FC<ImagesInColumnsProps> = ({ images }) => {
           >
             <PrismicNextImage
               field={images[imageIndex1].image}
+              fallbackAlt=""
               fill
               className="object-cover z-10"
             />
@@ -45,6 +46,7 @@ export const ImagesInColumns: React.FC<ImagesInColumnsProps> = ({ images }) => {
           >
             <PrismicNextImage
               field={images[imageIndex2].image}
+              fallbackAlt=""
               fill
               className="object-cover z-10"
             />

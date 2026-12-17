@@ -50,7 +50,7 @@ export const DynamicForm = ({
             name={field.id}
             type={field.type}
             label={field.title}
-            className="bg-transparent border-b-2 border-white text-white caret-white focus:outline-none focus:ring-0"
+            className="bg-transparent border-b-2 border-white text-white caret-white focus:outline-hidden focus:ring-0"
           />
         ))}
         <Form.Button className="btn inline-flex items-center">

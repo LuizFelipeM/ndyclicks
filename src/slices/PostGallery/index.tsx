@@ -15,7 +15,7 @@ export type PostGalleryProps = SliceComponentProps<Content.PostGallerySlice>;
  */
 const PostGallery = async ({
   slice,
-}: PostGalleryProps): Promise<JSX.Element> => {
+}: PostGalleryProps): Promise<React.JSX.Element> => {
   const client = createClient();
   const posts = await client
     .getAllByType("post", {

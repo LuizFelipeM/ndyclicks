@@ -1,6 +1,12 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+/* Defined with @utility (not @layer components) so it works with variants like after:bg-arabesco */
+@utility bg-arabesco {
+  background-image: url("/arabesco.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
 
 @layer components {
   .btn, .btn-reverse {
@@ -33,13 +39,6 @@
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-  }
-
-  /* Custom styles for background patterns and decorative elements */
-  .bg-arabesco {
-    background-image: url("/arabesco.svg");
-    background-size: contain;
-    background-repeat: no-repeat;
   }
 
   .divider {

@@ -23,38 +23,37 @@ const Splitter: React.FC<SplitterProps> = ({ slice }) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const refCurrentValue = containerRef.current;
-    setImagesMinWidth(`${refCurrentValue?.offsetWidth}px`);
+    const container = containerRef.current;
+    if (!container) return;
 
-    refCurrentValue?.addEventListener("mousemove", handleDrag);
-    refCurrentValue?.addEventListener("touchmove", handleDrag, {
-      passive: false,
-    });
+    const handleDrag = (e: MouseEvent | TouchEvent) => {
+      e.preventDefault();
+
+      const rect = container.getBoundingClientRect();
+      const x = isMouseEvent(e) ? e.clientX : e.touches[0].clientX;
+      const offsetX = x - rect.left;
+      const newPosition = (offsetX / rect.width) * 100;
+
+      if (newPosition >= 0 && newPosition <= 100) {
+        setDividerPosition(newPosition);
+      }
+    };
+
+    const updateWidth = () => setImagesMinWidth(`${container.offsetWidth}px`);
+    updateWidth();
+
+    const resizeObserver = new ResizeObserver(updateWidth);
+    resizeObserver.observe(container);
+
+    container.addEventListener("mousemove", handleDrag);
+    container.addEventListener("touchmove", handleDrag, { passive: false });
 
     return () => {
-      refCurrentValue?.removeEventListener("mousemove", handleDrag);
-      refCurrentValue?.removeEventListener("touchmove", handleDrag);
+      resizeObserver.disconnect();
+      container.removeEventListener("mousemove", handleDrag);
+      container.removeEventListener("touchmove", handleDrag);
     };
   }, []);
-
-  useEffect(
-    () => setImagesMinWidth(`${containerRef.current?.offsetWidth}px`),
-    [containerRef.current?.offsetWidth]
-  );
-
-  const handleDrag = (e: MouseEvent | TouchEvent) => {
-    e.preventDefault();
-
-    const container = containerRef.current;
-    const rect = container!.getBoundingClientRect();
-    const x = isMouseEvent(e) ? e.clientX : e.touches[0].clientX;
-    const offsetX = x - rect.left;
-    const newPosition = (offsetX / rect.width) * 100;
-
-    if (newPosition >= 0 && newPosition <= 100) {
-      setDividerPosition(newPosition);
-    }
-  };
 
   return (
     <section
@@ -71,6 +70,7 @@ const Splitter: React.FC<SplitterProps> = ({ slice }) => {
         >
           <PrismicNextImage
             field={slice.primary.before}
+            fallbackAlt=""
             style={{ minWidth: imagesMinWidth }}
             className="h-full w-full object-cover"
           />
@@ -81,6 +81,7 @@ const Splitter: React.FC<SplitterProps> = ({ slice }) => {
       {isFilled.image(slice.primary.after) && (
         <PrismicNextImage
           field={slice.primary.after}
+          fallbackAlt=""
           style={{ minWidth: imagesMinWidth }}
           className="inset-0 h-auto md:h-full w-full object-cover z-10"
         />

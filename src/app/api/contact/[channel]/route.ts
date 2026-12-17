@@ -13,7 +13,7 @@ interface ContactDto {
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: Promise<{ channel: "email" | "sms" }> }
+  { params }: { params: Promise<{ channel: string }> }
 ) {
   try {
     if (!req.body) return NextResponse.json(undefined, { status: 400 });

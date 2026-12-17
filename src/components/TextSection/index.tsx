@@ -21,7 +21,7 @@ const Image: React.FC<ImageProps> = ({ image, textLeft }) => {
       )}
     >
       {isFilled.image(image) && (
-        <PrismicNextImage field={image} fill className="object-cover z-10" />
+        <PrismicNextImage field={image} fallbackAlt="" fill className="object-cover z-10" />
       )}
     </div>
   );

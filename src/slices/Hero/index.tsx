@@ -34,7 +34,7 @@ export type HeroProps = SliceComponentProps<Content.HeroSlice>;
 /**
  * Component for "Hero" Slices.
  */
-const Hero: React.FC<HeroProps> = ({ slice }): JSX.Element => {
+const Hero: React.FC<HeroProps> = ({ slice }): React.JSX.Element => {
   return (
     <section
       data-slice-type={slice.slice_type}
@@ -46,13 +46,14 @@ const Hero: React.FC<HeroProps> = ({ slice }): JSX.Element => {
           {isFilled.image(slice.primary.background_image) && (
             <PrismicNextImage
               field={slice.primary.background_image}
+              fallbackAlt=""
               fill
               className="object-cover"
             />
           )}
         </div>
 
-        <div className="absolute inset-0 w-full h-full bg-[#676767] bg-opacity-35" />
+        <div className="absolute inset-0 w-full h-full bg-[#676767]/35" />
 
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
           {isFilled.richText(slice.primary.title) && (
@@ -79,6 +80,7 @@ const Hero: React.FC<HeroProps> = ({ slice }): JSX.Element => {
             >
               <PrismicNextImage
                 field={slice.primary.left_card}
+                fallbackAlt=""
                 fill
                 className="object-cover"
               />
@@ -92,6 +94,7 @@ const Hero: React.FC<HeroProps> = ({ slice }): JSX.Element => {
             >
               <PrismicNextImage
                 field={slice.primary.right_card}
+                fallbackAlt=""
                 fill
                 className="object-cover"
               />

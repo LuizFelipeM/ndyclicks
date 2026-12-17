@@ -7,14 +7,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 type Params = { uid: string };
-type Arguments = { params: Params };
+type Arguments = { params: Promise<Params> };
 
 export async function generateMetadata({
   params,
 }: Arguments): Promise<Metadata> {
+  const { uid } = await params;
   const client = createClient();
   const page = await client
-    .getByUID("page", params.uid)
+    .getByUID("page", uid)
     .catch(() => notFound());
 
   return {
@@ -28,9 +29,10 @@ export async function generateMetadata({
 }
 
 export default async function Page({ params }: Arguments) {
+  const { uid } = await params;
   const client = createClient();
   const page = await client
-    .getByUID("page", params.uid)
+    .getByUID("page", uid)
     .catch(() => notFound());
 
   return (

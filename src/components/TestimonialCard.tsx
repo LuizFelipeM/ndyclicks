@@ -29,7 +29,7 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
       <div className="absolute z-50 -top-16 left-1/2 -translate-x-1/2 w-32 h-32">
         <div className="relative w-full h-full rounded-tr-md rounded-bl-md rounded-tl-[40px] rounded-br-[40px] overflow-hidden">
           {isFilled.image(image) && (
-            <PrismicNextImage field={image} fill className="object-cover" />
+            <PrismicNextImage field={image} fallbackAlt="" fill className="object-cover" />
           )}
         </div>
       </div>
@@ -37,7 +37,7 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
       <div
         className="
         absolute top-20 left-1/2 -translate-x-1/2
-        text-hero-title text-white text-opacity-55"
+        text-hero-title text-white/55"
       >
         <ImQuotesLeft size={40} />
       </div>

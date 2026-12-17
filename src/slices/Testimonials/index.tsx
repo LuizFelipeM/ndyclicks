@@ -13,7 +13,7 @@ export type TestimonialsProps = SliceComponentProps<Content.TestimonialsSlice>;
 /**
  * Component for "Testimonials" Slices.
  */
-const Testimonials = ({ slice }: TestimonialsProps): JSX.Element => {
+const Testimonials = ({ slice }: TestimonialsProps): React.JSX.Element => {
   return (
     <section
       data-slice-type={slice.slice_type}

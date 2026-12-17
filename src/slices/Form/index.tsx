@@ -38,7 +38,7 @@ export type FormProps = SliceComponentProps<Content.FormSlice>;
 /**
  * Component for "Form" Slices.
  */
-const Form = ({ slice }: FormProps): JSX.Element => {
+const Form = ({ slice }: FormProps): React.JSX.Element => {
   const convertToFormField = (
     fields: Content.FormSlice["primary"]["fields"]
   ): Field[] =>

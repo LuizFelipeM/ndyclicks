@@ -1,11 +1,11 @@
 import type { Config } from "tailwindcss";
-import { PluginCreator } from "tailwindcss/types/config";
+import plugin from "tailwindcss/plugin";
 
 const textShadowDefault = "2px 2px 4px rgba(0, 0, 0, 0.5)";
 const textShadowMd = "5px 5px 6px rgba(0, 0, 0, 0.5)";
 const textShadowLg = "5px 5px 2px rgba(0, 0, 0, 0.5)";
 
-const textShadowPlugin: PluginCreator = ({ addUtilities }) => {
+const textShadowPlugin = plugin(({ addUtilities }) => {
   addUtilities({
     ".text-shadow": {
       "text-shadow": textShadowDefault,
@@ -17,7 +17,7 @@ const textShadowPlugin: PluginCreator = ({ addUtilities }) => {
       "text-shadow": textShadowLg,
     },
   });
-};
+});
 
 const config: Config = {
   content: [
@@ -111,6 +111,6 @@ const config: Config = {
       },
     },
   },
-  plugins: [require("@tailwindcss/aspect-ratio"), textShadowPlugin],
+  plugins: [textShadowPlugin],
 };
 export default config;
